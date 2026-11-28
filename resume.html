@@ -75,7 +75,7 @@
     <section>
         <h2>个人总结</h2>
         <hr/>
-        <p>10年+前端经验，近5年聚焦 Electron 桌面端与实时通信。主导跨平台 IM 桌面客户端 JSPP 从0到1建设，支持 Windows、macOS 和 Linux，项目日活约10万；自研 WebRTC 实时通信 SDK 与加密 Socket 通信协议，参与 HarmonyOS NEXT 版 IM 架构与开发。擅长 Electron 三进程架构、跨进程通信、本地加密存储与自动更新。</p>
+        <p>10年+前端经验，近5年聚焦 Electron 桌面端与实时通信。主导跨平台 IM 桌面客户端 JSPP 从0到1建设，支持 Windows、macOS 和 Linux；自研 WebRTC 实时通信 SDK 与加密 Socket 通信协议，参与 HarmonyOS NEXT 版 IM 架构与开发。擅长 Electron 三进程架构、跨进程通信、本地加密存储与自动更新。</p>
     </section>
     <section>
         <h2>工作经历</h2>
@@ -107,9 +107,9 @@
             </div>
         </hgroup>
         <ul>
-            <li>主导基于 Electron 的跨平台 IM 桌面客户端 JSPP 从0到1架构设计与核心开发，支持 Windows、macOS 和 Linux，项目日活约10万。</li>
-            <li>负责客户端加密通信、文件传输、音视频通话、本地数据和自动更新等核心能力的设计与交付。</li>
-            <li>主导 WebRTC 实时通信 SDK 开发，并参与 HarmonyOS 版 IM 的架构设计与开发。</li>
+            <li>独立完成基于 Electron 的跨平台 IM 桌面客户端 JSPP 从0到1的架构设计与核心开发，支持 Windows、macOS 和 Linux，项目日活约10万。</li>
+            <li>独立设计与开发客户端加密通信、文件传输、音视频通话、本地数据和自动更新等核心能力。</li>
+            <li>独立完成 WebRTC 实时通信 SDK 的设计与开发，并参与 HarmonyOS 版 IM 的架构设计与开发。</li>
         </ul>
 
         <hgroup>
@@ -169,8 +169,10 @@
         </hgroup>
         <ul>
             <li>技术栈：Electron、Vue 3、TypeScript、Pinia、Zego RTC、融云 IM、tRPC、better-sqlite3-multiple-ciphers、Drizzle ORM。</li>
-            <li>语音房生命周期：协调 RTC、融云 IM 与房间状态，管理进房、切房、退房、上麦、静音及远端流的创建与清理，梳理异常退出时的资源回收流程。</li>
-            <li>特效资源链路：为礼物和座驾实现优先级调度、断点续传、失败重试与异常恢复，支持加密资源按需解密和本地播放。</li>
+            <li>RTC 房间治理：协调 RTC、融云 IM 与房间状态，管理进房、切房、退房、上麦、静音及远端流；支持跨房 PK 流管理，并对音频设备异常进行恢复，避免重建引擎中断会话。</li>
+            <li>加密媒体播放：对加密资源分块解密并流式返回播放器，实现边解密边播放，避免整包解密后整体载入内存，降低播放过程中的内存占用。</li>
+            <li>资源下载队列：在主进程实现持久化下载队列，支持优先级调度、任务去重、并发控制、断点续传、取消后续传、进程中断恢复及失败重试。</li>
+            <li>特效资源缓存：为 PAG、VAP、SVGA 资源实现异步加载去重与共享缓存，通过引用计数保护使用中的资源，并按 LRU 策略回收空闲缓存。</li>
             <li>跨进程能力：按 Main、Preload、Renderer 划分职责，使用 tRPC 与 Zod 约束通信，并封装网络、本地加密 SQLite 存储、图片处理和系统能力。</li>
         </ul>
 
@@ -181,11 +183,10 @@
             </div>
         </hgroup>
         <ul>
-            <li>技术栈：JavaScript、TypeScript、Protobuf、Vite</li>
-            <li>独立开发基于 JavaScript/TypeScript 的浏览器实时音视频通信 SDK，支持音视频采集、推流、拉流及多路订阅。</li>
-            <li>设计并实现信令服务器与业务协议，统一管理客户端注册、房间加入、信令交换和 WebRTC PeerConnection 生命周期。</li>
-            <li>封装 Protobuf 数据结构及 Vite 构建流程，提升跨浏览器音视频通信能力的复用性和版本兼容性。</li>
-            <li>基于 ICE 协议和 ICE 重启机制实现网络切换后的连接迁移，完善断网恢复、重连及异常流清理逻辑。</li>
+            <li>技术栈：TypeScript、Protobuf、Vite</li>
+            <li>独立完成 web端 WebRTC SDK 的设计与开发，封装本地音视频采集、发布与轨道替换，以及远端轨道订阅管理。</li>
+            <li>基于 WebSocket 与 Protobuf 设计客户端信令协议与交互流程，处理 SDP 协商、ICE Candidate 收发及连接状态管理。</li>
+            <li>实现信令心跳与往返时延（RTT）统计；在信令连接异常或网络变化时触发重连，并根据 WebRTC 连接状态发起重新协商。</li>
         </ul>
 
         <hgroup>
@@ -195,10 +196,11 @@
             </div>
         </hgroup>
         <ul>
-            <li>项目描述：基于 Electron 的跨平台即时通讯客户端，支持 Windows、macOS 和 Linux，项目日活约10万。</li>
+            <li>项目描述：基于 Electron 的跨平台即时通讯客户端，支持 Windows、macOS 和 Linux。</li>
             <li>技术栈：Electron、Socket、Protobuf、SQLCipher、Sequelize、Umzug、V8 字节码、electron-builder、electron-updater。</li>
-            <li>加密通信与传输：设计 Socket 加密协议及消息编解码流程，处理拆包、粘包；实现文件切片上传、断点续传和消息历史查询。</li>
-            <li>本地数据与发布：使用 SQLCipher 加密消息与会话数据库，密钥从操作系统凭据存储获取；由主进程独占数据库连接，渲染进程通过 IPC 访问，并使用 Umzug 管理数据库迁移。结合 V8 字节码保护代码，使用 electron-builder 与 electron-updater 完成跨平台打包和应用更新。</li>
+            <li>通信协议与连接治理：设计 TCP 加密通信协议，基于 Protobuf、AES-GCM 与 Snappy 实现消息编解码、压缩和加密，并处理拆包、粘包；实现心跳检测、断线重连及未完成消息恢复发送。</li>
+            <li>文件传输：实现分片上传、上传进度管理与暂停控制。</li>
+            <li>本地数据与发布：使用 SQLCipher 加密消息与会话数据库，基于 Sequelize 与 Umzug 管理数据访问和版本迁移；由主进程管理数据库连接，渲染进程通过 IPC 访问。配置 Main/Preload 字节码构建，并使用 electron-builder 与 electron-updater 完成跨平台打包和应用更新。</li>
         </ul>
 
         <hgroup>
